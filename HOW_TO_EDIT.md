@@ -10,8 +10,8 @@ github.com, the website updates by itself, usually in about a minute. There is n
    then `index.html`.
 3. Click the **pencil icon** (Edit this file) at the top right of the file.
 4. Change the words. Only change text that sits between a `>` and a `<`, and leave the parts inside `< >` as
-   they are. Example: in `<p class="tagline">Flick. Pocket. Cover the Queen.</p>` you change only
-   `Flick. Pocket. Cover the Queen.`
+   they are. Example: in `<p class="tagline">Flick, pocket, cover the Queen</p>` you change only
+   `Flick, pocket, cover the Queen`
 5. Click the green **Commit changes...** button, then **Commit changes** in the box that opens.
 6. Wait about a minute and open <https://aagames33.com>. If you still see the old text, your browser is
    showing a saved copy: wait a few minutes or open the site in a private window.
@@ -20,7 +20,7 @@ github.com, the website updates by itself, usually in about a minute. There is n
 
 | What you see on the site | File to edit |
 |---|---|
-| Home page (top text, game cards, About, Help & privacy, contact) | `index.html` |
+| Home page (top text, poster fan, one spotlight per game, About, Help & privacy, contact) | `index.html` |
 | Carrom Crew page | `carrom-crew/index.html` |
 | Chromo Rush page | `chromo-rush/index.html` |
 | RIFT: World Rush page | `rift-world-rush/index.html` |
@@ -28,11 +28,25 @@ github.com, the website updates by itself, usually in about a minute. There is n
 | ColorLand page | `colorland/index.html` |
 | Page shown for a broken link | `404.html` |
 | Colours, sizes, fonts | `assets/style.css` |
-| A game's icon, banner, screenshots | that game's folder: `icon.webp`, `banner.webp`, `shot-1.webp`, `shot-2.webp`, ... |
+| A game's pictures and trailer | that game's folder (see the list below) |
 | Upcoming skin pictures | that game's `skins` folder |
+| Pages for ads that send phones to the right store | `carrom-crew/get/`, `chromo-rush/get/`, `rift-world-rush/get/` (made by the ads work: leave them) |
 
-Each game's look has its own colour: it is the `--accent: #f5a623` part of the `<body ...>` line near the top
-of the game's `index.html`. You can change the colour code there.
+In each game's folder:
+
+- `icon.webp`: the game's icon
+- `poster.webp`: the small poster in the fan at the top of the home page and under "More from AA Games"
+- `art-1.webp`, `art-2.webp`, `art-3.webp`: the big artwork (art-1 and art-2 are also the spotlight pictures on the
+  home page). ColorLand's Artwork section shows `wide-1.webp` and `wide-2.webp` instead (landscape pictures)
+- `shot-1.webp`, `shot-2.webp`, ...: the real game screens under "Screenshots"
+- `trailer.mp4` and `trailer.webp`: the trailer in the phone, and the picture shown before it plays
+- `share.jpg`: the picture that shows when someone shares the page in a chat app
+
+Each game has its own colours and font, the same ones its store pictures use. They are in the
+`style="--g1: ...; --g2: ...; --g3: ...; --accent: ...; --ink: ..."` part of the game's spotlight on the home
+page and of the `<body ...>` line near the top of its own page: `--g1` to `--g3` are the background
+gradient from light to dark, `--accent` the highlight colour and `--ink` the dark outline. You can change the
+colour codes there; change both places so they match.
 
 ## When a game goes live on a store
 
@@ -43,20 +57,23 @@ Do this in **two files**: the home page `index.html` and the game's own `index.h
 2. Right above it is a note that starts with `<!-- When it is live, replace the next line with:`.
    Copy the `<a class="store" ...>...</a>` part out of that note.
 3. Replace the whole `<span class="store soon">...</span>` line with what you copied, then delete the note.
-4. If the game had no store at all before, also change:
-   - on the home page: `<span class="tag soon">Coming soon</span>` to `<span class="tag out">Out now</span>`
-   - on the game page: `<li>Coming soon</li>` to `<li>Out now</li>`
-5. Commit, then tap the new button on your phone to check it opens the store.
+4. Change the game's label, in both files: `<span class="status soon">Coming soon</span>` becomes
+   `<span class="status">Out now</span>` when it is out on both stores, or `Out now on iPhone` /
+   `Out now on Android` when it is out on one (keep `class="status"` without `soon` once it is out anywhere).
+5. On the home page, also update the line under "Our games" (for example "4 games out now and 1 on the way").
+6. Commit, then tap the new button on your phone to check it opens the store.
 
 The store links, ready to use:
 
 | Game | App Store | Google Play |
 |---|---|---|
 | Carrom Crew | live already | live already |
-| Chromo Rush | live already | `https://play.google.com/store/apps/details?id=com.chromorush.game` |
-| RIFT: World Rush | live already | `https://play.google.com/store/apps/details?id=com.riftprototype.rift` |
+| Chromo Rush | live already | live already |
+| RIFT: World Rush | live already | live already |
+| ColorLand | live already | `https://play.google.com/store/apps/details?id=com.colorland.app` |
 | Bonbon Blast | `https://apps.apple.com/app/id6816154385` | `https://play.google.com/store/apps/details?id=com.angames.bonbonblast` |
-| ColorLand | `https://apps.apple.com/app/id6816152811` | `https://play.google.com/store/apps/details?id=com.colorland.app` |
+
+(Checked on 11 Dec 2026.)
 
 ## Add an upcoming skin
 
@@ -87,12 +104,16 @@ The address is on every page (the Contact box, the footer, and the Help box on e
 (it is written twice on some lines: once after `mailto:` and once as the visible text). The quickest way is
 to ask Claude: "change the contact e-mail on aagames33.com to ...".
 
-## Replace a screenshot, icon or banner
+## Replace a picture or the trailer
 
 Upload a new file with **exactly the same name** into the same folder (for example
 `carrom-crew/shot-2.webp`): GitHub replaces the old one. If your new picture is a PNG, upload it as
 `shot-2.png` and change `shot-2.webp` to `shot-2.png` in the game's `index.html`.
-Phone screenshots should be tall (portrait); banners are 1024 x 500.
+
+- Screenshots and the trailer are tall phone shape (like 1290 x 2796); artwork is 9 x 16 (like 720 x 1280).
+- Keep pictures small (under about 300 KB each) and the trailer under about 5 MB, or the page gets slow.
+  Store-size files are much bigger: ask Claude to make web-size copies, as it did for the December 2026 look.
+- The trailer must be an `.mp4` file (H.264 video) so it plays on every phone.
 
 ## Text to update later
 
@@ -121,5 +142,6 @@ can preview the change, commit it and push it over SSH (see `README.md`).
   - e-mail for support@aagames33.com: the three `MX` records, the `v=spf1 ...` TXT and the
     `cf2024-1._domainkey` TXT (Cloudflare Email Routing)
   - the `google-site-verification` TXT (your Google Workspace)
+- The `get/` pages in the Carrom Crew, Chromo Rush and RIFT folders: ads link to them.
 - `app-ads.txt` does **not** live on this site. It stays at `youtubeabdulla-max.github.io/app-ads.txt`
   because the store listings point to that address. Moving it is a separate, planned change.

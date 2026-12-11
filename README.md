@@ -1,39 +1,56 @@
 # aagames33.com
 
 The AA Games studio website: plain HTML and CSS served by GitHub Pages from the `main` branch,
-with the custom domain in `CNAME`. No build step and no JavaScript. For the owner's editing steps see
-[HOW_TO_EDIT.md](HOW_TO_EDIT.md).
+with the custom domain in `CNAME`. No build step. The only JavaScript is a few lines on each game page that
+start the trailer (and leave it paused for visitors who asked their device for less motion). For the owner's
+editing steps see [HOW_TO_EDIT.md](HOW_TO_EDIT.md).
 
-## Layout
+## Layout (new look, December 2026)
 
-- `index.html`: home page (hero, game cards, About, Help & privacy, contact)
-- `<game>/index.html`: one page per game, with its `icon.webp`, `banner.webp`, `share.jpg` (link previews),
-  `shot-N.webp` screenshots and a `skins/` folder for upcoming skins
-- `assets/style.css`: all styles. Each game page sets `--accent` on `<body>`.
-- `assets/fonts/`: Fredoka SemiBold and Nunito (variable), subset to Latin and saved as WOFF2. Both are
-  under the SIL Open Font License; the license files are next to them.
-- `404.html`, `robots.txt`, `sitemap.xml`, `favicon.ico`, `apple-touch-icon.png`, `assets/logo.svg`, `assets/og.jpg`
-- `.nojekyll`: GitHub Pages serves the files as they are
+- `index.html`: home page: sky hero with a fan of the five game posters, a facts strip, one card per game
+  ("Our games"), one spotlight per game ("Inside each game"), About, Help & privacy, contact
+- `<game>/index.html`: one page per game, themed in that game's own colours and font: trailer in a phone
+  frame, store pictures, artwork, about + features, upcoming skins, help, more games
+- `<game>/` files: `icon.webp`, `poster.webp` (first store picture, with the game's logo), `art-N.webp`
+  (AI scenes; ColorLand: key art, plus `wide-N.webp`), `shot-N.webp` (real game screens with captions),
+  `trailer.mp4` + `trailer.webp`, `share.jpg`, `skins/` for upcoming skins
+- `carrom-crew/get/`, `chromo-rush/get/`, `rift-world-rush/get/`: ads landing pages that send iPhones to the
+  App Store and Android to Google Play. Made by the ads session; they carry their own styles. Keep them.
+- `assets/style.css`: all styles. Each game's colours are CSS variables on its card, spotlight and page
+  `<body>` (`--g1 --g2 --g3 --accent --ink`); its title font is a `font-...` class; ColorLand also has `light`.
+- `assets/fonts/`: Fredoka and Nunito for the studio, plus each game's own title font (Titillium Web,
+  Lilita One, Fredoka Bold, Kanit Black Italic, Poppins Bold), all subset to Latin as WOFF2 and all under the
+  SIL Open Font License (license files next to them)
+- `404.html`, `robots.txt`, `sitemap.xml`, `favicon.ico`, `apple-touch-icon.png`, `assets/logo.svg`,
+  `assets/og.jpg` (home link preview), `.nojekyll`
 
 All paths are root-absolute (`/assets/...`), so the site must be served from the domain root.
 
-## Where the images came from
+## Where the pictures and videos came from
 
-Copied from the game folders in `~/Desktop/AN GAMES/` (those folders were not changed), resized and saved
-as WebP. Icons and screenshots match the live App Store listings on 30 Oct 2026.
+All made by the **Store look** session on 11 Dec 2026 (and, for ColorLand's key art, the colorland session),
+copied from the game folders (read only) and resized for the web:
 
-| Game | Icon | Banner | Screenshots |
-|---|---|---|---|
-| Carrom Crew | `CARROM_CREW_v1/17_STORE/app_icon_1024.png` | `17_STORE/google_play_feature_graphic_1024x500_v120.png` | `17_STORE/screenshots/apple_6.5in_1242x2688_v120/` |
-| Chromo Rush | `15_UNITY_PROJECT/ChromoRush/Assets/Chromo/Icons/app_icon_1024.png` | `17_STORE/google_play_feature_graphic_1024x500.png` | `17_STORE/screenshots/apple_6.5in_1242x2688_v1_1/` (1.1, the live version) |
-| RIFT: World Rush | `RIFT/Assets/Rift/Art/RiftIcon-v2.png` | middle slice of the same icon art | `RIFT/StoreAssets/1320x2868-world-*.png` |
-| Bonbon Blast | `BonbonBlast/Assets/_Game/Art/AppIcon.png` | `BonbonBlast/Store/Icons/play-feature-graphic.png` | `BonbonBlast/Store/Screenshots/iphone-*.png` |
-| ColorLand | `colorland/assets/icon/icon.png` | `colorland/store/graphics/feature_graphic_1024x500.png` | `colorland/deliverables/store_screenshots/iPhone_17_Pro_Max/` |
+| Site file | Carrom Crew, Chromo Rush, RIFT, Bonbon Blast | ColorLand |
+|---|---|---|
+| `shot-N.webp` (540 wide) | real game screens: `.../store_look_2026-12-11_screens_only/iphone/` (Bonbon: the `-shot-` slides of `store_look_2026-12-11/iphone/`) | `colorland/store/store_look_2026-12-11_screens_only/iphone/` (corrected caption "A PICTURE OF THE DAY") |
+| `poster.webp` (400 wide) | first slide of `store_look_2026-12-11/iphone/` (AI scene + game logo) | composed here: key art + icon + name, in ColorLand's new cream style |
+| `art-N.webp` (720 x 1280) | Store look's AI scenes `ai_art/<game>.jpg`, `_2`, `_3` | tall compositions of the two key-art pictures |
+| `wide-N.webp` | | `colorland/store/graphics/keyart/keyart_*.jpg` (landscape, shown under Artwork) |
+| `trailer.mp4` (540 wide) | `store_look_2026-12-11/promo_video/*_promo_886x1920.mp4` | made here: a 14 s slideshow of the 4 corrected screens (the Store look ColorLand promo still had the old caption and art style) |
+
+The AI scenes and key art are promotional art: fine on the website, not as App Store screenshots (each
+folder's README says where they may be used). `icon.webp` is unchanged from October except Bonbon Blast
+(`BonbonBlast/Assets/_Game/Art/AppIcon.png`, the current icon).
+
+Store status, store names and the game texts were checked against the live App Store and Google Play
+listings on 11 Dec 2026; Bonbon Blast's text is its submitted 1.2.0 listing (not live yet).
 
 ## Preview and publish (for Claude sessions)
 
 - Preview: serve the folder at the root of a local web server and open it in a browser, for example
-  `python3 -m http.server 8433` from this folder, then <http://localhost:8433>. Check phone width (375 px) too.
+  `python3 -m http.server 8433` from this folder, then <http://localhost:8433>. Check phone width (375 px) too,
+  and the trailer with "reduce motion" on (it should wait for a tap).
 - Publish: commit to `main` and `git push` (remote `git@github.com:youtubeabdulla-max/aagames33-site.git`,
   SSH; HTTPS pushes stop at a username prompt). Pages rebuilds in about a minute.
 - DNS is at Cloudflare and all records are "DNS only" (grey cloud). The website's records: apex `A`

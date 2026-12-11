@@ -4,30 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chromo Rush | AA Games</title>
-  <meta name="description" content="Chromo Rush by AA Games. Tap. Match. Race. A bright, hoppy colour race through the sky. Tap to hop your ball up the course, pass only through your own colour, and be the first racer to the flag.">
+  <meta name="description" content="Chromo Rush by AA Games. One-tap colour race. Chromo Rush is a colour race for everyone. Tap PLAY and race three rivals up the Sky Path: pass only through your own colour and reach the flag first.">
   <link rel="canonical" href="https://aagames33.com/chromo-rush/">
-  <meta name="theme-color" content="#0c0a1f">
+  <meta name="theme-color" content="#B48AFF">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AA Games">
   <meta property="og:title" content="Chromo Rush | AA Games">
-  <meta property="og:description" content="Chromo Rush by AA Games. Tap. Match. Race. A bright, hoppy colour race through the sky. Tap to hop your ball up the course, pass only through your own colour, and be the first racer to the flag.">
+  <meta property="og:description" content="Chromo Rush by AA Games. One-tap colour race. Chromo Rush is a colour race for everyone. Tap PLAY and race three rivals up the Sky Path: pass only through your own colour and reach the flag first.">
   <meta property="og:url" content="https://aagames33.com/chromo-rush/">
   <meta property="og:image" content="https://aagames33.com/chromo-rush/share.jpg">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="500">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/fredoka-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body style="--accent: #ff4fa3">
+<body class="game font-lilita" style="--g1: #FFB3E6; --g2: #B48AFF; --g3: #4A55D9; --accent: #FF5FC8; --ink: #2A1E7A">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap">
-      <a class="logo" href="/"><img src="/assets/logo.svg" alt="" width="36" height="36">AA Games</a>
+      <a class="logo" href="/"><img src="/assets/logo.svg" alt="" width="38" height="38">AA Games</a>
       <nav class="nav" aria-label="Main">
         <a href="/#games">Games</a>
         <a href="/#about" class="nav-about">About</a>
@@ -38,66 +38,81 @@
   </header>
 
   <main id="main">
-    <!-- ===== Top: icon, name, one line, store buttons ===== -->
-    <section class="game-hero">
-      <img class="bg" src="/chromo-rush/banner.webp" alt="" width="1024" height="500">
+    <!-- ===== Top: icon, name, one line, store buttons, trailer ===== -->
+    <section class="g-hero">
       <div class="wrap">
-        <a class="back" href="/#games">&larr; All games</a>
-        <div class="game-top">
-          <img class="game-icon" src="/chromo-rush/icon.webp" alt="Chromo Rush icon" width="140" height="140">
-          <div>
-            <h1>Chromo Rush</h1>
-            <p class="tagline">Tap. Match. Race.</p>
+        <div>
+          <a class="back" href="/#games">&larr; All games</a>
+          <div class="g-top">
+            <img class="g-icon" src="/chromo-rush/icon.webp" alt="Chromo Rush icon" width="120" height="120">
+            <span class="status">Out now</span>
           </div>
-        </div>
-        <ul class="chips">
+          <h1 class="gtitle">Chromo Rush</h1>
+          <p class="tagline">One-tap colour race</p>
+          <ul class="chips">
           <li>Arcade</li>
           <li>Free to play</li>
-          <li>Out now</li>
-        </ul>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/chromo-rush/id6815225776"><small>Download on the</small>App Store</a>
-          <!-- When it is live, replace the next line with: <a class="store" href="https://play.google.com/store/apps/details?id=com.chromorush.game"><small>Get it on</small>Google Play</a> -->
-          <span class="store soon"><small>Coming soon to</small>Google Play</span>
+          </ul>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/chromo-rush/id6815225776"><small>Download on the</small>App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.chromorush.game"><small>Get it on</small>Google Play</a>
+          </div>
+        </div>
+        <div>
+          <div class="phone">
+            <video id="trailer" src="/chromo-rush/trailer.mp4" poster="/chromo-rush/trailer.webp" width="540" height="1170" muted loop playsinline controls preload="metadata" aria-label="Chromo Rush trailer"></video>
+          </div>
+          <p class="phone-cap">Trailer</p>
         </div>
       </div>
     </section>
 
     <!-- ===== Screenshots (shot-1.webp, shot-2.webp ... in this folder) ===== -->
-    <section class="section" aria-labelledby="shots-title">
+    <section class="g-section" aria-labelledby="shots-title">
       <div class="wrap">
         <h2 id="shots-title">Screenshots</h2>
         <div class="shots" tabindex="0" aria-label="Chromo Rush screenshots, scroll sideways">
-          <img src="/chromo-rush/shot-1.webp" alt="Racing up the sky course" width="540" height="1169" loading="lazy" decoding="async">
-          <img src="/chromo-rush/shot-2.webp" alt="Hopping through a colour ring" width="540" height="1169" loading="lazy" decoding="async">
-          <img src="/chromo-rush/shot-3.webp" alt="The home screen" width="540" height="1169" loading="lazy" decoding="async">
-          <img src="/chromo-rush/shot-4.webp" alt="The six racers" width="540" height="1169" loading="lazy" decoding="async">
-          <img src="/chromo-rush/shot-5.webp" alt="Balls to collect" width="540" height="1169" loading="lazy" decoding="async">
-          <img src="/chromo-rush/shot-6.webp" alt="The Chromo Rush title screen" width="540" height="1169" loading="lazy" decoding="async">
+          <img src="/chromo-rush/shot-1.webp" alt="Chromo Rush store picture 1 of 5" width="540" height="1170" loading="lazy" decoding="async">
+          <img src="/chromo-rush/shot-2.webp" alt="Chromo Rush store picture 2 of 5" width="540" height="1170" loading="lazy" decoding="async">
+          <img src="/chromo-rush/shot-3.webp" alt="Chromo Rush store picture 3 of 5" width="540" height="1170" loading="lazy" decoding="async">
+          <img src="/chromo-rush/shot-4.webp" alt="Chromo Rush store picture 4 of 5" width="540" height="1170" loading="lazy" decoding="async">
+          <img src="/chromo-rush/shot-5.webp" alt="Chromo Rush store picture 5 of 5" width="540" height="1170" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Artwork (art-1.webp, art-2.webp, art-3.webp in this folder) ===== -->
+    <section class="g-section tint" aria-labelledby="art-title">
+      <div class="wrap">
+        <h2 id="art-title">Artwork</h2>
+        <div class="art" tabindex="0" aria-label="Chromo Rush artwork, scroll sideways">
+          <a href="/chromo-rush/art-1.webp"><img src="/chromo-rush/art-1.webp" alt="Chromo Rush artwork 1" width="720" height="1280" loading="lazy" decoding="async"></a>
+          <a href="/chromo-rush/art-2.webp"><img src="/chromo-rush/art-2.webp" alt="Chromo Rush artwork 2" width="720" height="1280" loading="lazy" decoding="async"></a>
+          <a href="/chromo-rush/art-3.webp"><img src="/chromo-rush/art-3.webp" alt="Chromo Rush artwork 3" width="720" height="1280" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </section>
 
     <!-- ===== About the game ===== -->
-    <section class="section section-alt" aria-labelledby="about-title">
+    <section class="g-section" aria-labelledby="about-title">
       <div class="wrap two-col">
         <div>
           <h2 id="about-title">About the game</h2>
-          <p>A bright, hoppy colour race through the sky. Tap to hop your ball up the course, pass only through your own colour, and be the first racer to the flag.</p>
-          <p>Petal flowers, windmills, balloon parades, pendulums and colour rain all stand in your way. Cross the fortune wheel for a new colour, and time it so the pointer lands on the one you want.</p>
+          <p>Chromo Rush is a colour race for everyone. Tap PLAY and race three rivals up the Sky Path: pass only through your own colour and reach the flag first.</p>
+          <p>Tap anywhere to hop, keep tapping to hover and stop to drop. Cross the colour wheel for a new colour. Wrong colour? Your ball bursts and comes back at a checkpoint just behind.</p>
         </div>
         <ul class="features">
-          <li>One-tap controls: tap to hop, keep tapping to hover</li>
-          <li>Rookie, Skilled and Champion rivals on Easy, Standard and Pro courses</li>
-          <li>Six racers: Sunny the fox, Pip the penguin, Coco the axolotl, Zed the robot, Milo the monkey and Nova the space cat</li>
-          <li>Balls, trails and course themes to collect; they never change how a race plays</li>
-          <li>Daily rewards, missions, achievements and a weekly ladder</li>
+          <li>The Sky Path: 48 stages in 6 painted skies, each ending in a Summit race</li>
+          <li>One tap to play: hop, hover and drop, and pass only through your colour</li>
+          <li>Up to 3 stars on every stage</li>
+          <li>Paint your rainbow: a free trail or trim with each new rainbow, up to rainbow 30</li>
+          <li>A sticker album, and a gift balloon on each new day you play</li>
         </ul>
       </div>
     </section>
 
     <!-- ===== Upcoming skins ===== -->
-    <section class="section" id="skins" aria-labelledby="skins-title">
+    <section class="g-section tint" id="skins" aria-labelledby="skins-title">
       <div class="wrap">
         <h2 id="skins-title">Upcoming skins</h2>
         <div class="skins">
@@ -119,7 +134,7 @@
     </section>
 
     <!-- ===== Help and privacy ===== -->
-    <section class="section section-alt" aria-labelledby="help-title">
+    <section class="g-section" aria-labelledby="help-title">
       <div class="wrap">
         <h2 id="help-title">Help &amp; privacy</h2>
         <div class="pills">
@@ -135,14 +150,14 @@
     </section>
 
     <!-- ===== More games ===== -->
-    <section class="section" aria-labelledby="more-title">
+    <section class="g-section tint" aria-labelledby="more-title">
       <div class="wrap">
         <h2 id="more-title">More from AA Games</h2>
-        <div class="icon-row">
-          <a href="/carrom-crew/"><img src="/carrom-crew/icon.webp" alt="Carrom Crew" width="140" height="140" loading="lazy" decoding="async"></a>
-          <a href="/rift-world-rush/"><img src="/rift-world-rush/icon.webp" alt="RIFT: World Rush" width="140" height="140" loading="lazy" decoding="async"></a>
-          <a href="/bonbon-blast/"><img src="/bonbon-blast/icon.webp" alt="Bonbon Blast" width="140" height="140" loading="lazy" decoding="async"></a>
-          <a href="/colorland/"><img src="/colorland/icon.webp" alt="ColorLand" width="140" height="140" loading="lazy" decoding="async"></a>
+        <div class="others">
+          <a href="/carrom-crew/"><img src="/carrom-crew/poster.webp" alt="Carrom Crew" width="400" height="867" loading="lazy" decoding="async"></a>
+          <a href="/rift-world-rush/"><img src="/rift-world-rush/poster.webp" alt="RIFT: World Rush" width="400" height="867" loading="lazy" decoding="async"></a>
+          <a href="/colorland/"><img src="/colorland/poster.webp" alt="ColorLand" width="400" height="867" loading="lazy" decoding="async"></a>
+          <a href="/bonbon-blast/"><img src="/bonbon-blast/poster.webp" alt="Bonbon Blast" width="400" height="867" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </section>
@@ -151,17 +166,39 @@
   <footer class="site-foot">
     <div class="wrap">
       <div>
+        <a class="logo" href="/"><img src="/assets/logo.svg" alt="" width="38" height="38">AA Games</a>
         <p>&copy; 2026 AA Games &middot; Abdulla Alhashmi</p>
         <p>Contact: <a href="mailto:youtubeabdulla@gmail.com">youtubeabdulla@gmail.com</a></p>
         <p>This website uses no cookies and no tracking.</p>
       </div>
-      <nav aria-label="Footer">
-        <a href="/#games">Games</a>
-        <a href="/#about">About</a>
-        <a href="/#support">Help &amp; privacy</a>
-        <a href="mailto:youtubeabdulla@gmail.com">Contact</a>
-      </nav>
+      <div class="foot-cols">
+        <nav aria-label="Games">
+          <b>Games</b>
+          <a href="/carrom-crew/">Carrom Crew</a>
+          <a href="/chromo-rush/">Chromo Rush</a>
+          <a href="/rift-world-rush/">RIFT: World Rush</a>
+          <a href="/colorland/">ColorLand</a>
+          <a href="/bonbon-blast/">Bonbon Blast</a>
+        </nav>
+        <nav aria-label="Studio">
+          <b>Studio</b>
+          <a href="/#about">About</a>
+          <a href="/#support">Help &amp; privacy</a>
+          <a href="mailto:youtubeabdulla@gmail.com">Contact</a>
+        </nav>
+      </div>
     </div>
   </footer>
+  <script>
+    // Play the trailer muted on a loop. Visitors who asked their phone for less motion
+    // see its first picture instead, and tap play when they want it.
+    (function () {
+      var v = document.getElementById("trailer");
+      if (!v || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    })();
+  </script>
 </body>
 </html>
