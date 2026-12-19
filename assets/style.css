@@ -3,14 +3,15 @@
    spotlight on the home page and on the <body> of its own page:
      --g1 --g2 --g3  the game's gradient (light to dark)    --accent  highlight colour
      --ink           the game's dark outline colour          and a font-... class for its title font
-   A game with a light look (ColorLand) also gets class="light". */
+   A game with a light look (ColorLand, Chromo Rush) also gets class="light"; its page can set its own
+   page colours with --bg --tint --edge. */
 
 @font-face { font-family: "Fredoka"; src: url("/assets/fonts/fredoka-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Fredoka"; src: url("/assets/fonts/fredoka-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url("/assets/fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 /* each game's own font, the one its store pictures use */
 @font-face { font-family: "Titillium Web"; src: url("/assets/fonts/titillium-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Lilita One"; src: url("/assets/fonts/lilita-one.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("/assets/fonts/rubik-black.woff") format("woff"); font-weight: 900; font-display: swap; }
 @font-face { font-family: "Kanit"; src: url("/assets/fonts/kanit-blackitalic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("/assets/fonts/poppins-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
@@ -92,7 +93,18 @@ a.store:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 
 .light .gtitle { color: var(--accent); -webkit-text-stroke: 0; text-shadow: none; }
 .font-titillium { --gfont: "Titillium Web"; }
 .font-titillium .gtitle { text-transform: uppercase; }
-.font-lilita { --gfont: "Lilita One"; }
+.font-rubik { --gfont: "Rubik"; }
+/* Chromo Rush: navy letters on a cream paper card, over a strip of the four race colours (the game's own logo) */
+.font-rubik .gtitle { position: relative; isolation: isolate; align-self: flex-start; width: fit-content; max-width: 100%; margin: .26em .3em .3em .16em; padding: .2em .34em .16em; border-radius: .22em; text-transform: uppercase; text-align: center; font-weight: 900; color: var(--ink); background: #fbf6ec; box-shadow: 0 6px 16px rgba(28, 30, 48, .18); }
+.font-rubik .gtitle::before { content: ""; position: absolute; z-index: -1; inset: -.15em -.14em; transform: skewX(-8deg); background: linear-gradient(90deg, #ff46be 25%, #28e6c8 25% 50%, #288cff 50% 75%, #ffd728 75%); }
+.font-rubik .gtitle::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #fbf6ec; }
+.font-rubik .mail { color: var(--ink); }
+.spot.font-rubik { box-shadow: 0 24px 60px rgba(40, 110, 170, .2); }
+.font-rubik .g-hero { padding-bottom: 110px; }
+.font-rubik .g-top { margin-bottom: 24px; }
+.spot.font-rubik::after, .font-rubik .g-hero::before { content: none; } /* flat paper: no glow */
+/* paper hills along the bottom */
+.spot.font-rubik, .font-rubik .g-hero { background: radial-gradient(closest-side, #58b85c 99%, transparent) -12% calc(100% + 120px) / 60% 190px no-repeat, radial-gradient(closest-side, #7dd271 99%, transparent) 120% calc(100% + 130px) / 85% 230px no-repeat, radial-gradient(closest-side, #a6e296 99%, transparent) 40% calc(100% + 110px) / 80% 220px no-repeat, linear-gradient(170deg, var(--g1), var(--g2) 55%, var(--g3)); }
 .font-fredoka { --gfont: "Fredoka"; }
 .font-kanit { --gfont: "Kanit"; }
 .font-kanit .gtitle { font-style: italic; font-weight: 900; }
@@ -128,7 +140,7 @@ a.store:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 
 .values li { font-weight: 800; font-size: .95rem; display: flex; align-items: center; gap: 8px; }
 .values li::before { content: ""; width: 8px; height: 8px; border-radius: 3px; transform: rotate(45deg); background: var(--yellow); }
 
-/* ---------- Home: the five game cards ---------- */
+/* ---------- Home: one card per game ---------- */
 .section { padding: 70px 0; }
 .section-alt { background: var(--page-2); }
 .section-head { margin-bottom: 30px; max-width: 46em; }
@@ -194,7 +206,7 @@ a.store:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 
 
 /* ---------- Game page ---------- */
 body.game { background: color-mix(in srgb, var(--ink) 82%, #000); color: #fff; }
-body.game.light { background: #fff6ea; color: var(--ink); }
+body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
 .g-hero { position: relative; overflow: hidden; isolation: isolate; color: #fff; background: linear-gradient(160deg, var(--g1), var(--g2) 50%, var(--g3)); padding: 34px 0 60px; }
 .light .g-hero { color: var(--ink); }
 .g-hero::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; left: -20%; bottom: -45%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 65%); }
@@ -216,8 +228,9 @@ body.game.light { background: #fff6ea; color: var(--ink); }
 
 .g-section { padding: 64px 0; }
 .g-section h2 { margin-bottom: 22px; }
+.note { margin: -8px 0 20px; font-weight: 700; }
 .g-section.tint { background: color-mix(in srgb, var(--ink) 60%, #000); }
-.light .g-section.tint { background: #fdeedb; }
+.light .g-section.tint { background: var(--tint, #fdeedb); }
 
 .shots { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(160px, 44vw, 250px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 18px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .3) transparent; }
 .shots img { width: 100%; height: auto; aspect-ratio: 540 / 1170; object-fit: cover; border-radius: 22px; scroll-snap-align: start; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); background: rgba(255, 255, 255, .05); }
@@ -232,7 +245,7 @@ body.game.light { background: #fff6ea; color: var(--ink); }
 .two-col p { font-size: 1.08rem; }
 .features { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .features li { position: relative; padding: 13px 16px 13px 46px; border-radius: 16px; font-weight: 700; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .11); }
-.light .features li { background: #fff; border-color: #f1dcc0; }
+.light .features li { background: #fff; border-color: var(--edge, #f1dcc0); }
 .features li::before { content: ""; position: absolute; left: 18px; top: 21px; width: 12px; height: 12px; border-radius: 4px; transform: rotate(45deg); background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
 .skins { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
@@ -248,7 +261,7 @@ body.game.light { background: #fff6ea; color: var(--ink); }
 
 .game .pill { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .14); color: inherit; }
 .game .pill:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .4); }
-.light .pill { background: #fff; border-color: #ecd6b8; }
+.light .pill { background: #fff; border-color: var(--edge, #ecd6b8); }
 .game .contact-box { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .game .contact-box p { color: inherit; opacity: .85; }
 .game .mail { color: var(--accent); }
@@ -259,6 +272,8 @@ body.game.light { background: #fff6ea; color: var(--ink); }
 .others a:hover { transform: translateY(-4px); }
 .others img { width: 100%; aspect-ratio: 540 / 1170; object-fit: cover; }
 .others span { position: absolute; left: -999px; }
+/* on light pages the dark shadows would be cut off at the edge of the scrolling rows */
+.light .shots img, .light .art a, .light .others a { box-shadow: 0 7px 10px -5px color-mix(in srgb, var(--ink) 38%, transparent); }
 
 /* ---------- Footer (same on every page) ---------- */
 .site-foot { padding: 44px 0 48px; color: rgba(255, 255, 255, .78); font-size: .95rem; background: linear-gradient(90deg, var(--indigo), var(--indigo-2)); }
@@ -288,6 +303,7 @@ body.game.light { background: #fff6ea; color: var(--ink); }
   .spot-art:hover img:not(.behind) { transform: rotate(0) scale(1.02); }
   .spot-body { padding: 44px 40px 44px 10px; justify-content: center; }
   .spot:nth-child(even) .spot-body { padding: 44px 10px 44px 44px; }
+  .spot h3 br { display: none; } /* long names take two lines on phones only */
   .points { grid-template-columns: 1fr 1fr; }
   .g-icon { width: 120px; height: 120px; }
   .g-hero .wrap { grid-template-columns: 1.25fr 1fr; }
@@ -297,11 +313,13 @@ body.game.light { background: #fff6ea; color: var(--ink); }
   .hero { padding: 76px 0 54px; }
   .hero .wrap { grid-template-columns: 1fr 1.1fr; }
   .hero h1 { font-size: clamp(2.8rem, 5.2vw, 4.4rem); }
-  /* five posters fanned out like a hand of cards */
-  .fan { position: relative; display: block; height: 500px; overflow: visible; margin: 0; padding: 0; }
-  .fan a { position: absolute; top: 34px; width: 22%; max-width: none; left: calc(var(--i) * 19.5%); transform: translateY(var(--y)) rotate(var(--r)); z-index: var(--z); animation: bob 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.1s); }
-  .fan a:hover { transform: translateY(calc(var(--y) - 26px)) rotate(0) scale(1.06); z-index: 9; animation-play-state: paused; }
-  .cards { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; margin: 0; padding: 6px 0 0; }
+  /* seven posters in two rows, fanned like cards on a table: --x and --y place each one, --r turns it, --z stacks it */
+  .fan { position: relative; display: block; aspect-ratio: 1.08; overflow: visible; margin: 0; padding: 0; }
+  .fan a { position: absolute; left: var(--x); top: var(--y); width: 23%; max-width: none; transform: rotate(var(--r)); z-index: var(--z); animation: bob 6s ease-in-out infinite; animation-delay: calc(var(--i) * -.85s); }
+  .fan a:hover { transform: translateY(-14px) rotate(0) scale(1.06); z-index: 9; animation-play-state: paused; }
+  .cards { display: flex; flex-wrap: wrap; justify-content: center; overflow: visible; margin: 0; padding: 6px 0 0; } /* four in a row, the rest centred below */
+  .card { width: calc((100% - 54px) / 4); }
+  .others { grid-auto-columns: 1fr; }
   .section { padding: 90px 0; }
   .g-section { padding: 80px 0; }
 }

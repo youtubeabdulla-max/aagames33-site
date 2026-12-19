@@ -7,19 +7,23 @@ editing steps see [HOW_TO_EDIT.md](HOW_TO_EDIT.md).
 
 ## Layout (new look, December 2026)
 
-- `index.html`: home page: sky hero with a fan of the five game posters, a facts strip, one card per game
+- `index.html`: home page: sky hero with the seven game posters in two fanned rows, a facts strip, one card per game
   ("Our games"), one spotlight per game ("Inside each game"), About, Help & privacy, contact
 - `<game>/index.html`: one page per game, themed in that game's own colours and font: trailer in a phone
   frame, store pictures, artwork, about + features, upcoming skins, help, more games
 - `<game>/` files: `icon.webp`, `poster.webp` (first store picture, with the game's logo), `art-N.webp`
   (AI scenes; ColorLand: key art, plus `wide-N.webp`), `shot-N.webp` (real game screens with captions),
   `trailer.mp4` + `trailer.webp`, `share.jpg`, `skins/` for upcoming skins
+- `fleetzy/` is Fleetzy: Mech Strike's game page; `fleetzy-mech-strike/` holds its support page, privacy policy and
+  terms (made by the fleetzy session, linked from the stores: keep them). `snow-slingers/` holds the game page and, made
+  by the Snow Slingers session, `privacy.html` and `terms.html` (also linked from the stores)
 - `carrom-crew/get/`, `chromo-rush/get/`, `rift-world-rush/get/`: ads landing pages that send iPhones to the
   App Store and Android to Google Play. Made by the ads session; they carry their own styles. Keep them.
 - `assets/style.css`: all styles. Each game's colours are CSS variables on its card, spotlight and page
-  `<body>` (`--g1 --g2 --g3 --accent --ink`); its title font is a `font-...` class; ColorLand also has `light`.
+  `<body>` (`--g1 --g2 --g3 --accent --ink`); its title font is a `font-...` class; ColorLand and
+  Chromo Rush also have `light` (Chromo's page sets its own page colours with `--bg --tint --edge`).
 - `assets/fonts/`: Fredoka and Nunito for the studio, plus each game's own title font (Titillium Web,
-  Lilita One, Fredoka Bold, Kanit Black Italic, Poppins Bold), all subset to Latin as WOFF2 and all under the
+  Rubik Black, Fredoka Bold, Kanit Black Italic, Poppins Bold), all subset to Latin as WOFF2 (Rubik as WOFF) and all under the
   SIL Open Font License (license files next to them)
 - `404.html`, `robots.txt`, `sitemap.xml`, `favicon.ico`, `apple-touch-icon.png`, `assets/logo.svg`,
   `assets/og.jpg` (home link preview), `.nojekyll`
@@ -28,10 +32,11 @@ All paths are root-absolute (`/assets/...`), so the site must be served from the
 
 ## Where the pictures and videos came from
 
-All made by the **Store look** session on 11 Dec 2026 (and, for ColorLand's key art, the colorland session),
+**Chromo Rush, Fleetzy and Snow Slingers (19 Dec 2026):** see the next section. The rest was
+made by the **Store look** session on 11 Dec 2026 (and, for ColorLand's key art, the colorland session),
 copied from the game folders (read only) and resized for the web:
 
-| Site file | Carrom Crew, Chromo Rush, RIFT, Bonbon Blast | ColorLand |
+| Site file | Carrom Crew, RIFT, Bonbon Blast | ColorLand |
 |---|---|---|
 | `shot-N.webp` (540 wide) | real game screens: `.../store_look_2026-12-11_screens_only/iphone/` (Bonbon: the `-shot-` slides of `store_look_2026-12-11/iphone/`) | `colorland/store/store_look_2026-12-11_screens_only/iphone/` (corrected caption "A PICTURE OF THE DAY") |
 | `poster.webp` (400 wide) | first slide of `store_look_2026-12-11/iphone/` (AI scene + game logo) | composed here: key art + icon + name, in ColorLand's new cream style |
@@ -45,6 +50,20 @@ folder's README says where they may be used). `icon.webp` is unchanged from Octo
 
 Store status, store names and the game texts were checked against the live App Store and Google Play
 listings on 11 Dec 2026; Bonbon Blast's text is its submitted 1.2.0 listing (not live yet).
+
+### Chromo Rush, Fleetzy and Snow Slingers (19 Dec 2026)
+
+Composed here from each game's own art, fonts and real captures (game folders read only). None of the three has a
+gameplay video yet, so `trailer.mp4` is a silent slideshow of the poster and the screens, labelled "Preview".
+
+- **Chromo Rush**, the Paper Sky look of version 2.1.2: paper art and font from `04_ART/redesign_2_2/`, real captures from
+  `14_VALIDATION/paper_sky/` and `SIM_QA_PAPER_SKY/` (no test prices, ads or "NO ADS" button in the pictures). `icon.webp` is
+  still the live icon. When 2.1.2 is live in the stores, delete the "A new paper look is coming" line on its page.
+- **Fleetzy: Mech Strike**, its new look: `18_MECH_ART/chatgpt_ui_2026-12-18/` (backgrounds; real captures `wp6_*` only, never
+  the `round2_new_look` mockups) and the game's logo, mechs and AI rivals. More new-look screens are coming from its session.
+  Rules: no other game's name, no naval words, no price, "free" or "no ads" claim, no release date.
+- **Snow Slingers**: home art, riders, worlds and the 4 store pictures of version 1.0. Rules: always "Snow Slingers" (never its
+  working name), nothing from version 1.1, no release date or price.
 
 ## Preview and publish (for Claude sessions)
 

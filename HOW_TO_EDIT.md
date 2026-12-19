@@ -26,6 +26,8 @@ github.com, the website updates by itself, usually in about a minute. There is n
 | RIFT: World Rush page | `rift-world-rush/index.html` |
 | Bonbon Blast page | `bonbon-blast/index.html` |
 | ColorLand page | `colorland/index.html` |
+| Fleetzy: Mech Strike page | `fleetzy/index.html` (its support, privacy and terms are in `fleetzy-mech-strike/`) |
+| Snow Slingers page | `snow-slingers/index.html` (its privacy and terms are next to it) |
 | Page shown for a broken link | `404.html` |
 | Colours, sizes, fonts | `assets/style.css` |
 | A game's pictures and trailer | that game's folder (see the list below) |
@@ -39,7 +41,8 @@ In each game's folder:
 - `art-1.webp`, `art-2.webp`, `art-3.webp`: the big artwork (art-1 and art-2 are also the spotlight pictures on the
   home page). ColorLand's Artwork section shows `wide-1.webp` and `wide-2.webp` instead (landscape pictures)
 - `shot-1.webp`, `shot-2.webp`, ...: the real game screens under "Screenshots"
-- `trailer.mp4` and `trailer.webp`: the trailer in the phone, and the picture shown before it plays
+- `trailer.mp4` and `trailer.webp`: the trailer in the phone, and the picture shown before it plays (Chromo Rush,
+  Fleetzy and Snow Slingers have a slideshow called "Preview" until there is a real video)
 - `share.jpg`: the picture that shows when someone shares the page in a chat app
 
 Each game has its own colours and font, the same ones its store pictures use. They are in the
@@ -60,7 +63,7 @@ Do this in **two files**: the home page `index.html` and the game's own `index.h
 4. Change the game's label, in both files: `<span class="status soon">Coming soon</span>` becomes
    `<span class="status">Out now</span>` when it is out on both stores, or `Out now on iPhone` /
    `Out now on Android` when it is out on one (keep `class="status"` without `soon` once it is out anywhere).
-5. On the home page, also update the line under "Our games" (for example "4 games out now and 1 on the way").
+5. On the home page, also update the line under "Our games" (for example "4 games out now and 3 on the way").
 6. Commit, then tap the new button on your phone to check it opens the store.
 
 The store links, ready to use:
@@ -72,8 +75,10 @@ The store links, ready to use:
 | RIFT: World Rush | live already | live already |
 | ColorLand | live already | `https://play.google.com/store/apps/details?id=com.colorland.app` |
 | Bonbon Blast | `https://apps.apple.com/app/id6816154385` | `https://play.google.com/store/apps/details?id=com.angames.bonbonblast` |
+| Fleetzy: Mech Strike | `https://apps.apple.com/app/id6813872280` | `https://play.google.com/store/apps/details?id=com.fleetzy.game` |
+| Snow Slingers | `https://apps.apple.com/app/id6849114636` | `https://play.google.com/store/apps/details?id=com.angames.snowslingers` |
 
-(Checked on 11 Dec 2026.)
+(Checked on 19 Dec 2026.)
 
 ## Add an upcoming skin
 
@@ -81,8 +86,8 @@ The store links, ready to use:
    Give it a simple name: small letters and dashes, no spaces, for example `gold-striker.png`.
 2. On GitHub open the game's folder, then its `skins` folder. Click **Add file** > **Upload files**, drag the
    picture in, and click **Commit changes**.
-3. Open the game's `index.html` and click the pencil. Find the **Upcoming skins** section (on Bonbon Blast and
-   ColorLand it is called **Coming next**). It has a note with a 4-line example:
+3. Open the game's `index.html` and click the pencil. Find the **Upcoming skins** section (on ColorLand,
+   Fleetzy and Snow Slingers it is called **Coming next**). It has a note with a 4-line example:
 
    ```html
    <article class="skin">
@@ -99,8 +104,8 @@ The store links, ready to use:
 
 ## Change the contact e-mail
 
-The address is on every page (the Contact box, the footer, and the Help box on each game page): 7 files,
-`index.html`, `404.html` and the 5 game pages. In each file, replace the old address everywhere it appears
+The address is on every page (the Contact box, the footer, and the Help box on each game page): 9 files,
+`index.html`, `404.html` and the 7 game pages (Fleetzy's and Snow Slingers' support, privacy and terms pages have it too). In each file, replace the old address everywhere it appears
 (it is written twice on some lines: once after `mailto:` and once as the visible text). The quickest way is
 to ask Claude: "change the contact e-mail on aagames33.com to ...".
 
@@ -120,6 +125,9 @@ Upload a new file with **exactly the same name** into the same folder (for examp
 - **RIFT: World Rush** page: the feature line "No account, no sign-in, plays offline" is true today. RIFT is
   joining the shared game backend, so when RIFT gets accounts or sign-in, change or remove that line in
   `rift-world-rush/index.html`.
+
+- **Chromo Rush** page: when version 2.1.2 (the new paper look) is live in the stores, delete the line "A new paper look is
+  coming in the next update. These pictures show it." in `chromo-rush/index.html`.
 
 ## Made a mistake?
 
