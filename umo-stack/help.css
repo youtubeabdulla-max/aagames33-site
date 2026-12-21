@@ -1,0 +1,16 @@
+@font-face{font-family:Stack;src:url('LilitaOne-Regular.ttf');font-display:swap}
+*{box-sizing:border-box}html{background:#e3f8ff;color:#13365d;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0 0 40px;background:linear-gradient(165deg,#00b6fa 0,#0a77d8 280px,transparent 281px)}
+main{width:min(93%,850px);margin:auto;padding:16px 0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 16px;align-items:center}
+nav a{border-radius:16px;color:#13365d;background:white;text-decoration:none;padding:11px 15px;box-shadow:0 3px #135d9b;font-size:.88em;font-weight:750}
+nav a:first-of-type{background:#ffe04d;font:1.23em Stack,sans-serif}
+img{width:100%;border-radius:22px;display:block}
+article{background:#fff;border-radius:24px;padding:clamp(20px,5vw,46px);box-shadow:0 10px 25px #12497a15;margin-top:16px;overflow-wrap:anywhere}
+h1,h2{font:clamp(2rem,6vw,3.4rem)/1.08 Stack,sans-serif;color:#10458a;margin:0 0 14px}
+h2{font-size:clamp(1.35rem,4vw,1.75rem);margin:28px 0 8px}
+a{color:#035ca8;font-weight:650}a:focus-visible{outline:4px solid #fa9e22}
+p{margin:.5em 0 1em}.meta{color:#506784;font-size:.93rem}.draft{background:#fff4cb;border-radius:12px;padding:14px 18px}
+.button{display:inline-block;background:#ffdb47;color:#17325c;text-decoration:none;padding:12px 18px;border-radius:14px;box-shadow:0 4px #e3a500;font-weight:800}
+footer{text-align:center;font-size:.9em;margin-top:25px}ol{padding-left:1.3em}li+li{margin-top:.7em}
+table{border-collapse:collapse;width:100%;font-size:.93em;table-layout:fixed}th,td{padding:10px;border:1px solid #bcd7e8;text-align:left;vertical-align:top}th{background:#e4f5ff}th:first-child,td:first-child{width:35%}
+@media(max-width:440px){nav{gap:5px}nav a{padding:10px;font-size:.8rem}th,td{padding:7px;font-size:.85rem}article{padding:17px}h1{font-size:1.8rem}}
