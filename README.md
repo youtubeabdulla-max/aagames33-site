@@ -14,8 +14,8 @@ editing steps see [HOW_TO_EDIT.md](HOW_TO_EDIT.md).
 - `<game>/` files: `icon.webp`, `poster.webp` (first store picture, with the game's logo), `art-N.webp`
   (AI scenes; ColorLand: key art, plus `wide-N.webp`), `shot-N.webp` (real game screens with captions),
   `trailer.mp4` + `trailer.webp`, `share.jpg`, `skins/` for upcoming skins. RIFT and Snow Slingers also have
-  `play-1.webp` and `play-2.webp` (real screens for the home spotlight), and Snow Slingers has `next.mp4`,
-  `next.webp` and `next-N.webp` (the 3D version in the making, "Coming next")
+  `play-1.webp` and `play-2.webp` (real screens for the home spotlight). Snow Slingers has no `art-N.webp`, but
+  `logo.webp`, `track-N.webp`, `racer-N.webp`, `type-N.webp` (3D version) and `now-N.webp` (first version)
 - **Stack Card and Splash Havoc have two folders each.** The game pages are `stack-card/` and `splash-havoc-game/`.
   `umo-stack/` (help, privacy, terms, account deletion) and `splash-havoc/` (support, privacy) were made by those games'
   own sessions, are linked from the stores and are used by app review: don't edit, move or rename them from here
@@ -60,15 +60,19 @@ listings on 11 Dec 2026; Bonbon Blast's text is its submitted 1.2.0 listing (not
 
 ### Stack Card, Splash Havoc, Snow Slingers and RIFT (23 Dec 2026)
 
-All four trailers are cuts of **real gameplay recordings** (no slideshow, no mockup), silent, at most 3.7 MB.
+All four trailers are cuts of **real gameplay recordings** (no slideshow, no mockup), silent, at most 4.8 MB.
 
 - **Stack Card** (coming soon): clip from the full match recorded for App Review, with the phone's status bar cropped off
   and no sign-in or nickname shown; screens from its store pictures; the loose cards in the artwork are drawn
   from the game's current card design. Rules: always "Stack Card", no other card game's name, no price.
 - **Splash Havoc** (coming soon): clip from its gameplay recording, screens from its store pictures. Rules: no price.
-- **Snow Slingers** (out on iPhone): `trailer.mp4` and `shot-N.webp` are the released flat game. `next.*` is the 3D version
-  being built, shown under "Coming next" as work in progress. When 3D is released, move those clips to the top. Rules:
-  always "Snow Slingers" (never its working name), no penguin, no release date or price.
+- **Snow Slingers**: since the evening of 23 Dec 2026 the page and the home page show the **3D version** (coming soon); the App
+  Store still has the first, flat version (1.1), so the page says so and shows it under "In the App Store today" (`now-N.webp`).
+  Everything is from the game itself (`SnowSlingers-3D`, read only): `trailer.mp4`, `shot-N.webp` and `play-N.webp` from
+  `Builds/films/all_eight_tracks.mov` and `finished_app.mov`; `track-N.webp`, `racer-N.webp` and `type-N.webp` from its menu pictures
+  (`Resources/Garage/Places.png`, `Cards.png`, `Resources/Hud/Types.png`); icon, logo, poster and `share.jpg` from the icon, wordmark
+  and opening picture the owner approved. Rules: always "Snow Slingers" (never its working name), no penguin, no release
+  date or price, no online opponents (rivals are computer-driven), no age rating.
 - **RIFT: World Rush**: screens and clip from version 1.5.4.
 
 ### Chromo Rush and Fleetzy (19 Dec 2026)

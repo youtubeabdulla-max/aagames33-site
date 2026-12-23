@@ -45,7 +45,15 @@ In each game's folder:
 - `shot-1.webp`, `shot-2.webp`, ...: the real game screens under "Screenshots"
 - `trailer.mp4` and `trailer.webp`: the trailer in the phone, and the picture shown before it plays (Chromo Rush
   and Fleetzy have a slideshow called "Preview" until there is a real video)
-- Snow Slingers only: `next.mp4`, `next.webp` and `next-1.webp` to `next-5.webp` are the 3D version under "Coming next"
+- Snow Slingers only: everything shows the new 3D version. `logo.webp` is its logo, `track-1.webp` to `track-8.webp` the tracks,
+  `racer-1.webp` to `racer-12.webp` the racers, `type-1.webp` to `type-4.webp` the four ways to race. It has no `art-N.webp`.
+  `now-1.webp` to `now-4.webp` are the first version that is in the App Store today
+
+**When the 3D version of Snow Slingers is in the App Store:** in `snow-slingers/index.html` delete the line with `store-note`
+and the whole section "In the App Store today", and change `status soon">New 3D version coming soon` to `status">Out now on iPhone`.
+In `index.html` change `3D coming soon` and `3D version coming soon` the same way, and the line "First version out on iPhone".
+Or ask Claude to do it.
+
 - `share.jpg`: the picture that shows when someone shares the page in a chat app
 
 Each game has its own colours and font, the same ones its store pictures use. They are in the
@@ -92,7 +100,7 @@ The store links, ready to use:
 2. On GitHub open the game's folder, then its `skins` folder. Click **Add file** > **Upload files**, drag the
    picture in, and click **Commit changes**.
 3. Open the game's `index.html` and click the pencil. Find the **Upcoming skins** section (on ColorLand
-   and Fleetzy it is called **Coming next**; Snow Slingers shows its 3D version there instead). It has a note with a 4-line example:
+   and Fleetzy it is called **Coming next**; on Snow Slingers it is under **Twelve racers**). It has a note with a 4-line example:
 
    ```html
    <article class="skin">

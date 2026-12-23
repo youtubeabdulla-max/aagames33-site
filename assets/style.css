@@ -174,7 +174,7 @@ a.store:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 
 .spot-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 .spot-art .behind { display: none; }
 .spot-body { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 14px; }
-.spot-top { display: flex; align-items: center; gap: 14px; }
+.spot-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .spot-icon { width: 64px; height: 64px; border-radius: 22%; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
 .spot h3 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0; line-height: 1; }
 .tagline { font-size: 1.2rem; font-weight: 800; margin: -4px 0 0; text-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 55%, transparent); }
@@ -229,10 +229,25 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
 .phone video { width: 100%; aspect-ratio: 540 / 1170; object-fit: cover; border-radius: 36px; background: #000; }
 .phone-cap { text-align: center; font-weight: 800; font-size: .92rem; margin-top: 14px; opacity: .9; }
 
-/* Snow Slingers: the button to "Coming next", and that section's clip beside its text */
-.next-link { margin-top: 18px; }
-.next-top { display: grid; gap: 30px; align-items: center; margin-bottom: 40px; }
-.next-top p { font-size: 1.1rem; margin-bottom: 20px; }
+/* Snow Slingers: its logo, the line under the store buttons, tracks, racers and race types */
+.g-logo img { width: min(470px, 100%); height: auto; filter: drop-shadow(0 12px 22px rgba(10, 20, 80, .35)); }
+.store-note { display: inline-block; margin: 16px 0 0; padding: 9px 15px; border-radius: 14px; font-weight: 800; background: color-mix(in srgb, var(--ink) 66%, transparent); }
+.store-note a { color: inherit; }
+.tracks, .racers, .ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.ways { grid-template-columns: repeat(2, 1fr); }
+.racers { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 12px; }
+.tracks li, .ways li { overflow: hidden; border-radius: 22px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); }
+.tracks img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 344; object-fit: cover; }
+.ways img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; object-position: left bottom; }
+.tracks div, .ways div { padding: 14px 18px 16px; }
+.tracks b, .ways b { display: block; font: 700 1.3rem/1.15 var(--gfont), var(--head); }
+.tracks span, .ways span { opacity: .85; font-weight: 700; }
+.racers li { text-align: center; padding: 10px 6px 10px; border-radius: 18px; background: linear-gradient(180deg, var(--g1), var(--g2)); }
+.racers img { display: block; width: 100%; max-width: 128px; height: auto; margin: 0 auto 4px; }
+.racers b { font: 700 1.02rem/1.1 var(--gfont), var(--head); }
+.after { margin: 22px 0 0; font-size: 1.08rem; max-width: 62ch; }
+.lead-in { margin: -8px 0 22px; font-size: 1.08rem; max-width: 62ch; }
+.shots.small { grid-auto-columns: clamp(130px, 34vw, 180px); }
 
 .g-section { padding: 64px 0; }
 .g-section h2 { margin-bottom: 22px; }
@@ -298,8 +313,9 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
 @media (min-width: 760px) {
   .about { grid-template-columns: 1.3fr 1fr; }
   .two-col { grid-template-columns: 1.15fr 1fr; align-items: start; }
-  .next-top { grid-template-columns: auto 1fr; gap: 56px; }
-  .next-top .phone { width: 270px; margin: 0; }
+  .tracks { grid-template-columns: repeat(2, 1fr); }
+  .ways { grid-template-columns: repeat(4, 1fr); }
+  .racers { grid-template-columns: repeat(6, 1fr); gap: 16px; }
   .site-foot .wrap { grid-template-columns: 1.4fr 1fr; align-items: start; }
   .spot { grid-template-columns: minmax(250px, .8fr) 1.2fr; min-height: 520px; }
   .spot:nth-child(even) { grid-template-columns: 1.2fr minmax(250px, .8fr); }
@@ -330,6 +346,7 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
   .cards { display: flex; flex-wrap: wrap; justify-content: center; overflow: visible; margin: 0; padding: 6px 0 0; } /* three rows of three; on wide screens five in a row and four centred below */
   .card { width: calc((100% - 36px) / 3); }
   .others { grid-auto-columns: 1fr; }
+  .tracks { grid-template-columns: repeat(4, 1fr); }
   .section { padding: 90px 0; }
   .g-section { padding: 80px 0; }
 }
@@ -365,5 +382,8 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
 /* Easier to read on the light parts of the gradients: RIFT, Snow Slingers, Stack Card, Splash Havoc and Bonbon Blast.
    The small text gets the title's dark outline; labels and buttons use the game's own dark colour. */
 :is(.font-lilita, .font-fredoka, .font-kanit):not(.light) .tagline { -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; text-shadow: 0 .1em 0 var(--ink); letter-spacing: .01em; }
-:is(.font-lilita, .font-fredoka, .font-kanit):not(.light) :is(.back, .status, .chips li, .store.soon, .next-link) { background: color-mix(in srgb, var(--ink) 66%, transparent); }
+:is(.font-lilita, .font-fredoka, .font-kanit):not(.light) :is(.back, .status, .chips li, .store.soon) { background: color-mix(in srgb, var(--ink) 66%, transparent); }
 :is(.font-lilita, .font-fredoka, .font-kanit):not(.light) .store.soon small { opacity: .9; }
+
+/* the smallest phones: keep the logo and the menu apart */
+@media (max-width: 350px) { .site-head .wrap { gap: 8px; } .site-head .logo { font-size: 1.05rem; gap: 7px; } .site-head .logo img { width: 28px; height: 28px; } .site-head .nav a { padding: 6px 5px; font-size: .86rem; } }
