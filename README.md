@@ -7,13 +7,18 @@ editing steps see [HOW_TO_EDIT.md](HOW_TO_EDIT.md).
 
 ## Layout (new look, December 2026)
 
-- `index.html`: home page: sky hero with the seven game posters in two fanned rows, a facts strip, one card per game
+- `index.html`: home page: sky hero with the nine game posters in two fanned rows (5 + 4), a facts strip, one card per game
   ("Our games"), one spotlight per game ("Inside each game"), About, Help & privacy, contact
 - `<game>/index.html`: one page per game, themed in that game's own colours and font: trailer in a phone
   frame, store pictures, artwork, about + features, upcoming skins, help, more games
 - `<game>/` files: `icon.webp`, `poster.webp` (first store picture, with the game's logo), `art-N.webp`
   (AI scenes; ColorLand: key art, plus `wide-N.webp`), `shot-N.webp` (real game screens with captions),
-  `trailer.mp4` + `trailer.webp`, `share.jpg`, `skins/` for upcoming skins
+  `trailer.mp4` + `trailer.webp`, `share.jpg`, `skins/` for upcoming skins. RIFT and Snow Slingers also have
+  `play-1.webp` and `play-2.webp` (real screens for the home spotlight), and Snow Slingers has `next.mp4`,
+  `next.webp` and `next-N.webp` (the 3D version in the making, "Coming next")
+- **Stack Card and Splash Havoc have two folders each.** The game pages are `stack-card/` and `splash-havoc-game/`.
+  `umo-stack/` (help, privacy, terms, account deletion) and `splash-havoc/` (support, privacy) were made by those games'
+  own sessions, are linked from the stores and are used by app review: don't edit, move or rename them from here
 - `fleetzy/` is Fleetzy: Mech Strike's game page; `fleetzy-mech-strike/` holds its support page, privacy policy and
   terms (made by the fleetzy session, linked from the stores: keep them). `snow-slingers/` holds the game page and, made
   by the Snow Slingers session, `privacy.html` and `terms.html` (also linked from the stores)
@@ -23,16 +28,18 @@ editing steps see [HOW_TO_EDIT.md](HOW_TO_EDIT.md).
   `<body>` (`--g1 --g2 --g3 --accent --ink`); its title font is a `font-...` class; ColorLand and
   Chromo Rush also have `light` (Chromo's page sets its own page colours with `--bg --tint --edge`).
 - `assets/fonts/`: Fredoka and Nunito for the studio, plus each game's own title font (Titillium Web,
-  Rubik Black, Fredoka Bold, Kanit Black Italic, Poppins Bold), all subset to Latin as WOFF2 (Rubik as WOFF) and all under the
+  Rubik Black, Fredoka Bold, Kanit Black Italic, Poppins Bold, Lilita One), all subset to Latin as WOFF2 (Rubik as WOFF) and all under the
   SIL Open Font License (license files next to them)
 - `404.html`, `robots.txt`, `sitemap.xml`, `favicon.ico`, `apple-touch-icon.png`, `assets/logo.svg`,
   `assets/og.jpg` (home link preview), `.nojekyll`
+- The game cards are a sideways strip up to 999 px, three in a row from 1000 px and five in a row from 1160 px
 
 All paths are root-absolute (`/assets/...`), so the site must be served from the domain root.
 
 ## Where the pictures and videos came from
 
-**Chromo Rush, Fleetzy and Snow Slingers (19 Dec 2026):** see the next section. The rest was
+**Stack Card, Splash Havoc, Snow Slingers and RIFT (23 Dec 2026)** and **Chromo Rush and Fleetzy (19 Dec 2026):** see
+the sections below; for RIFT only `art-N.webp` is still from the table. The rest was
 made by the **Store look** session on 11 Dec 2026 (and, for ColorLand's key art, the colorland session),
 copied from the game folders (read only) and resized for the web:
 
@@ -51,9 +58,22 @@ folder's README says where they may be used). `icon.webp` is unchanged from Octo
 Store status, store names and the game texts were checked against the live App Store and Google Play
 listings on 11 Dec 2026; Bonbon Blast's text is its submitted 1.2.0 listing (not live yet).
 
-### Chromo Rush, Fleetzy and Snow Slingers (19 Dec 2026)
+### Stack Card, Splash Havoc, Snow Slingers and RIFT (23 Dec 2026)
 
-Composed here from each game's own art, fonts and real captures (game folders read only). None of the three has a
+All four trailers are cuts of **real gameplay recordings** (no slideshow, no mockup), silent, at most 3.7 MB.
+
+- **Stack Card** (coming soon): clip from the full match recorded for App Review, with the phone's status bar cropped off
+  and no sign-in or nickname shown; screens from its store pictures; the loose cards in the artwork are drawn
+  from the game's current card design. Rules: always "Stack Card", no other card game's name, no price.
+- **Splash Havoc** (coming soon): clip from its gameplay recording, screens from its store pictures. Rules: no price.
+- **Snow Slingers** (out on iPhone): `trailer.mp4` and `shot-N.webp` are the released flat game. `next.*` is the 3D version
+  being built, shown under "Coming next" as work in progress. When 3D is released, move those clips to the top. Rules:
+  always "Snow Slingers" (never its working name), no penguin, no release date or price.
+- **RIFT: World Rush**: screens and clip from version 1.5.4.
+
+### Chromo Rush and Fleetzy (19 Dec 2026)
+
+Composed here from each game's own art, fonts and real captures (game folders read only). Neither has a
 gameplay video yet, so `trailer.mp4` is a silent slideshow of the poster and the screens, labelled "Preview".
 
 - **Chromo Rush**, the Paper Sky look of version 2.1.2: paper art and font from `04_ART/redesign_2_2/`, real captures from
@@ -62,8 +82,6 @@ gameplay video yet, so `trailer.mp4` is a silent slideshow of the poster and the
 - **Fleetzy: Mech Strike**, its new look: `18_MECH_ART/chatgpt_ui_2026-12-18/` (backgrounds; real captures `wp6_*` only, never
   the `round2_new_look` mockups) and the game's logo, mechs and AI rivals. More new-look screens are coming from its session.
   Rules: no other game's name, no naval words, no price, "free" or "no ads" claim, no release date.
-- **Snow Slingers**: home art, riders, worlds and the 4 store pictures of version 1.0. Rules: always "Snow Slingers" (never its
-  working name), nothing from version 1.1, no release date or price.
 
 ## Preview and publish (for Claude sessions)
 

@@ -13,6 +13,7 @@
 @font-face { font-family: "Titillium Web"; src: url("/assets/fonts/titillium-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Rubik"; src: url("/assets/fonts/rubik-black.woff") format("woff"); font-weight: 900; font-display: swap; }
 @font-face { font-family: "Kanit"; src: url("/assets/fonts/kanit-blackitalic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Lilita One"; src: url("/assets/fonts/lilita-one.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("/assets/fonts/poppins-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
@@ -109,6 +110,8 @@ a.store:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 
 .font-kanit { --gfont: "Kanit"; }
 .font-kanit .gtitle { font-style: italic; font-weight: 900; }
 .font-poppins { --gfont: "Poppins"; }
+.font-lilita { --gfont: "Lilita One"; }
+.font-lilita .gtitle { font-weight: 400; letter-spacing: .015em; }
 
 /* ---------- Home: sky hero with the poster fan ---------- */
 .hero { position: relative; overflow: hidden; isolation: isolate; color: #fff; padding: 60px 0 40px;
@@ -153,7 +156,7 @@ a.store:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 
 .card.light { color: var(--ink); }
 .card-poster { display: block; aspect-ratio: 540 / 760; overflow: hidden; }
 .card-poster img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.card .status { align-self: flex-start; }
+.card .status { align-self: flex-start; font-size: .74rem; padding-inline: 11px; }
 .card-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .card-body p { margin: 0; font-weight: 800; line-height: 1.35; }
 .card .stores { margin-top: auto; flex-direction: column; gap: 8px; }
@@ -226,6 +229,11 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
 .phone video { width: 100%; aspect-ratio: 540 / 1170; object-fit: cover; border-radius: 36px; background: #000; }
 .phone-cap { text-align: center; font-weight: 800; font-size: .92rem; margin-top: 14px; opacity: .9; }
 
+/* Snow Slingers: the button to "Coming next", and that section's clip beside its text */
+.next-link { margin-top: 18px; }
+.next-top { display: grid; gap: 30px; align-items: center; margin-bottom: 40px; }
+.next-top p { font-size: 1.1rem; margin-bottom: 20px; }
+
 .g-section { padding: 64px 0; }
 .g-section h2 { margin-bottom: 22px; }
 .note { margin: -8px 0 20px; font-weight: 700; }
@@ -290,6 +298,8 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
 @media (min-width: 760px) {
   .about { grid-template-columns: 1.3fr 1fr; }
   .two-col { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .next-top { grid-template-columns: auto 1fr; gap: 56px; }
+  .next-top .phone { width: 270px; margin: 0; }
   .site-foot .wrap { grid-template-columns: 1.4fr 1fr; align-items: start; }
   .spot { grid-template-columns: minmax(250px, .8fr) 1.2fr; min-height: 520px; }
   .spot:nth-child(even) { grid-template-columns: 1.2fr minmax(250px, .8fr); }
@@ -313,15 +323,18 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
   .hero { padding: 76px 0 54px; }
   .hero .wrap { grid-template-columns: 1fr 1.1fr; }
   .hero h1 { font-size: clamp(2.8rem, 5.2vw, 4.4rem); }
-  /* seven posters in two rows, fanned like cards on a table: --x and --y place each one, --r turns it, --z stacks it */
-  .fan { position: relative; display: block; aspect-ratio: 1.08; overflow: visible; margin: 0; padding: 0; }
-  .fan a { position: absolute; left: var(--x); top: var(--y); width: 23%; max-width: none; transform: rotate(var(--r)); z-index: var(--z); animation: bob 6s ease-in-out infinite; animation-delay: calc(var(--i) * -.85s); }
+  /* nine posters in two rows, fanned like cards on a table: --x and --y place each one, --r turns it, --z stacks it */
+  .fan { position: relative; display: block; aspect-ratio: 1.2; overflow: visible; margin: 0; padding: 0; }
+  .fan a { position: absolute; left: var(--x); top: var(--y); width: 19.6%; max-width: none; transform: rotate(var(--r)); z-index: var(--z); animation: bob 6s ease-in-out infinite; animation-delay: calc(var(--i) * -.85s); }
   .fan a:hover { transform: translateY(-14px) rotate(0) scale(1.06); z-index: 9; animation-play-state: paused; }
-  .cards { display: flex; flex-wrap: wrap; justify-content: center; overflow: visible; margin: 0; padding: 6px 0 0; } /* four in a row, the rest centred below */
-  .card { width: calc((100% - 54px) / 4); }
+  .cards { display: flex; flex-wrap: wrap; justify-content: center; overflow: visible; margin: 0; padding: 6px 0 0; } /* three rows of three; on wide screens five in a row and four centred below */
+  .card { width: calc((100% - 36px) / 3); }
   .others { grid-auto-columns: 1fr; }
   .section { padding: 90px 0; }
   .g-section { padding: 80px 0; }
+}
+@media (min-width: 1160px) {
+  .card { width: calc((100% - 72px) / 5); }
 }
 @keyframes bob { 50% { translate: 0 -8px; } }
 @media (max-width: 520px) {
@@ -348,3 +361,9 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Easier to read on the light parts of the gradients: RIFT, Snow Slingers, Stack Card, Splash Havoc and Bonbon Blast.
+   The small text gets the title's dark outline; labels and buttons use the game's own dark colour. */
+:is(.font-lilita, .font-fredoka, .font-kanit):not(.light) .tagline { -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; text-shadow: 0 .1em 0 var(--ink); letter-spacing: .01em; }
+:is(.font-lilita, .font-fredoka, .font-kanit):not(.light) :is(.back, .status, .chips li, .store.soon, .next-link) { background: color-mix(in srgb, var(--ink) 66%, transparent); }
+:is(.font-lilita, .font-fredoka, .font-kanit):not(.light) .store.soon small { opacity: .9; }
