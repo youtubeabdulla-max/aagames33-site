@@ -105,7 +105,8 @@ gameplay video yet, so `trailer.mp4` is a silent slideshow of the poster and the
     TXT `cf2024-1._domainkey`. Moves to Google Workspace only when the owner's Workspace setup shows its
     MX step, exactly as Google says.
   - apex TXT `google-site-verification=...` (the owner's Google Workspace verification)
-- `app-ads.txt` stays on `youtubeabdulla-max.github.io` (the stores list that address); don't add one here.
+- `app-ads.txt` (who may sell ads in the games) is here for the games whose store entry names `aagames33.com`, first Snow Slingers
+  (24 Dec 2026). The games that name `youtubeabdulla-max.github.io` use the file there: keep both, with the same seller lines
 
 ## Text to update later
 

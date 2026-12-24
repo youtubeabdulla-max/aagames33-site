@@ -166,5 +166,5 @@ can preview the change, commit it and push it over SSH (see `README.md`).
   - the `google-site-verification` TXT (your Google Workspace)
 - The `umo-stack/`, `splash-havoc/` and `fleetzy-mech-strike/` folders: the app stores link to those pages.
 - The `get/` pages in the Carrom Crew, Chromo Rush and RIFT folders: ads link to them.
-- `app-ads.txt` does **not** live on this site. It stays at `youtubeabdulla-max.github.io/app-ads.txt`
-  because the store listings point to that address. Moving it is a separate, planned change.
+- `app-ads.txt` tells Google who may sell ads in the games. Don't delete or rename it. There is a second one at
+  `youtubeabdulla-max.github.io/app-ads.txt` for the games whose store page names that address. Ask Claude to change both together
