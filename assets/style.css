@@ -227,6 +227,8 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
 /* the trailer, inside a phone */
 .phone { position: relative; width: min(300px, 74vw); margin: 0 auto; border-radius: 46px; padding: 11px; background: #0d0d12; box-shadow: 0 0 0 2px rgba(255, 255, 255, .18), 0 30px 70px rgba(0, 0, 0, .45); }
 .phone video { width: 100%; aspect-ratio: 540 / 1170; object-fit: cover; border-radius: 36px; background: #000; }
+.phone.side { width: min(560px, 100%); border-radius: 34px; padding: 9px; } /* a phone held sideways (Snow Slingers) */
+.phone.side video { aspect-ratio: 1170 / 540; border-radius: 26px; }
 .phone-cap { text-align: center; font-weight: 800; font-size: .92rem; margin-top: 14px; opacity: .9; }
 
 /* Snow Slingers: its logo, the line under the store buttons, tracks, racers and race types */
@@ -245,9 +247,11 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
 .racers li { text-align: center; padding: 10px 6px 10px; border-radius: 18px; background: linear-gradient(180deg, var(--g1), var(--g2)); }
 .racers img { display: block; width: 100%; max-width: 128px; height: auto; margin: 0 auto 4px; }
 .racers b { font: 700 1.02rem/1.1 var(--gfont), var(--head); }
+.sub-title { margin: 34px 0 16px; font: 700 1.5rem/1.15 var(--gfont), var(--head); }
 .after { margin: 22px 0 0; font-size: 1.08rem; max-width: 62ch; }
 .lead-in { margin: -8px 0 22px; font-size: 1.08rem; max-width: 62ch; }
-.shots.small { grid-auto-columns: clamp(130px, 34vw, 180px); }
+.shots.wide { grid-auto-columns: clamp(272px, 84vw, 600px); }
+.shots.wide img { aspect-ratio: 1304 / 600; border-radius: 18px; }
 
 .g-section { padding: 64px 0; }
 .g-section h2 { margin-bottom: 22px; }
@@ -314,6 +318,7 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
   .about { grid-template-columns: 1.3fr 1fr; }
   .two-col { grid-template-columns: 1.15fr 1fr; align-items: start; }
   .tracks { grid-template-columns: repeat(2, 1fr); }
+  .tracks li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ways { grid-template-columns: repeat(4, 1fr); }
   .racers { grid-template-columns: repeat(6, 1fr); gap: 16px; }
   .site-foot .wrap { grid-template-columns: 1.4fr 1fr; align-items: start; }
@@ -346,7 +351,8 @@ body.game.light { background: var(--bg, #fff6ea); color: var(--ink); }
   .cards { display: flex; flex-wrap: wrap; justify-content: center; overflow: visible; margin: 0; padding: 6px 0 0; } /* three rows of three; on wide screens five in a row and four centred below */
   .card { width: calc((100% - 36px) / 3); }
   .others { grid-auto-columns: 1fr; }
-  .tracks { grid-template-columns: repeat(4, 1fr); }
+  .tracks { grid-template-columns: repeat(3, 1fr); }
+  .tracks li:last-child:nth-child(odd) { grid-column: auto; }
   .section { padding: 90px 0; }
   .g-section { padding: 80px 0; }
 }

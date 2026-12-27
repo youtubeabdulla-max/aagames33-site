@@ -45,14 +45,9 @@ In each game's folder:
 - `shot-1.webp`, `shot-2.webp`, ...: the real game screens under "Screenshots"
 - `trailer.mp4` and `trailer.webp`: the trailer in the phone, and the picture shown before it plays (Chromo Rush
   and Fleetzy have a slideshow called "Preview" until there is a real video)
-- Snow Slingers only: everything shows the new 3D version. `logo.webp` is its logo, `track-1.webp` to `track-8.webp` the tracks,
-  `racer-1.webp` to `racer-12.webp` the racers, `type-1.webp` to `type-4.webp` the four ways to race. It has no `art-N.webp`.
-  `now-1.webp` to `now-4.webp` are the first version that is in the App Store today
-
-**When the 3D version of Snow Slingers is in the App Store:** in `snow-slingers/index.html` delete the line with `store-note`
-and the whole section "In the App Store today", and change `status soon">New 3D version coming soon` to `status">Out now on iPhone`.
-In `index.html` change `3D coming soon` and `3D version coming soon` the same way, and the line "First version out on iPhone".
-Or ask Claude to do it.
+- Snow Slingers only (version 2.2, played sideways): `logo.webp` is its logo, `track-1.webp` to `track-9.webp` the tracks,
+  `racer-1.webp` to `racer-12.webp` the racers, `kart-1.webp` to `kart-14.webp` the karts, `type-1.webp` to `type-4.webp` the four
+  ways to race. Its screenshots and its video are wide, not tall. It has no `art-N.webp`
 
 - `share.jpg`: the picture that shows when someone shares the page in a chat app
 
