@@ -45,7 +45,8 @@ In each game's folder:
 - `shot-1.webp`, `shot-2.webp`, ...: the real game screens under "Screenshots"
 - `trailer.mp4` and `trailer.webp`: the trailer in the phone, and the picture shown before it plays (Chromo Rush
   and Fleetzy have a slideshow called "Preview" until there is a real video)
-- Snow Slingers only (version 3.0, played sideways): `logo.webp` is its logo, `track-1.webp` to `track-9.webp` the tracks,
+- Snow Slingers only (version 3.1, played sideways): `logo.webp` is its logo, `move-1.webp` to `move-8.webp` the moves
+  under Drive and fight, `track-1.webp` to `track-9.webp` the tracks,
   `new-1.webp` to `new-8.webp` the new racers, `racer-1.webp` to `racer-18.webp` the others, `kart-1.webp` to `kart-20.webp` the
   karts, `type-1.webp` to `type-4.webp` the ways to race. Its screenshots and its video are wide, not tall. It has no `art-N.webp`
 

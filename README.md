@@ -66,12 +66,13 @@ All four trailers are cuts of **real gameplay recordings** (no slideshow, no moc
   and no sign-in or nickname shown; screens from its store pictures; the loose cards in the artwork are drawn
   from the game's current card design. Rules: always "Stack Card", no other card game's name, no price.
 - **Splash Havoc** (coming soon): clip from its gameplay recording, screens from its store pictures. Rules: no price.
-- **Snow Slingers**: version 3.0 is in the App Store since 29 Dec 2026 (Google Play: closed test only). Page and home page
-  show 3.0. Everything is from the game itself (`SnowSlingers-3D`, read only): `trailer.mp4` is filmed with its own tool
-  (`Tools/qa/qa.py`, in a throwaway copy), `shot-N.webp` are its App Store pictures (`StoreAssets/3.0/ios`), `play-N.webp` cuts of them,
-  `track-N.webp`, `new-N.webp`, `racer-N.webp` and `kart-N.webp` its menu pictures (`Resources/Garage/Places.png`, `Places2.png`, `Sets2.png`, `Cards.png`), `type-1.webp` its
-  page RACE TYPE, `type-2.webp` to `type-4.webp` made here from its art; the trailer is still the one of 2.2; icon, logo, poster and `share.jpg` its icon, wordmark and opening picture. The words follow the store text
-  (`Tools/store/texts30.py`). Rules: always "Snow Slingers" (never its working name), no penguin, no release date or price, no age
+- **Snow Slingers**: version 3.1 is in the App Store since 29 Dec 2026 (Google Play: closed test only). Page and home page
+  show 3.1. Everything is from the game itself (`SnowSlingers-3D`, read only): `trailer.mp4` is cut from the
+  film of all nine battle races, `shot-N.webp` are its App Store pictures (`StoreAssets/3.1/ios`), `play-N.webp` cuts of them,
+  `track-N.webp`, `move-N.webp`, `new-N.webp`, `racer-N.webp` and `kart-N.webp` its menu pictures (`Resources/Garage/BattleTracks.jpg`, `BattleGuide.jpg`, `Sets2.png`, `Cards.png`; `move-2`, `move-4` and
+  `move-6` are frames of the film), `type-1.webp` to
+  `type-3.webp` its art, `type-4.webp` its page JOIN ROOM; icon, logo, poster and `share.jpg` its icon, wordmark and opening picture. The words follow the store text
+  (`StoreAssets/3.1/texts`). Rules: always "Snow Slingers" (never its working name), no penguin, no release date or price, no age
   rating; online races always with "from 13 years on".
 - **RIFT: World Rush**: screens and clip from version 1.5.4.
 
